@@ -14,33 +14,26 @@ BrCaData['Malignant'] = 1 - BrCaData.target    # Binary variable of malignancy
                                                # 0: benign
                                                # 1: malignant
 
-# means according to malignancy
-print(BrCaData.groupby('Malignant')['worst radius'].mean())
-
 # data for logistic regression
-BrCaFeatures = np.array(BrCaData['worst radius'])
-BrCaTargets = np.array(BrCaData.Malignant)
+X = np.array(BrCaData['worst radius'])         # focus on the feature worst radius
+y = np.array(BrCaData.Malignant)               # target is the binary indicator of malignancy
 featureNames = ['worst radius']
 targetNames = ['Benign','Malignant']
 
 
 # spliting the data into training and testing data sets
-X_train, X_test, y_train, y_test = train_test_split(BrCaFeatures, BrCaTargets,
-                                                    test_size=0.33, random_state=0, stratify=BrCaTargets)
-X_train = X_train.reshape(-1,1)
+X_train, X_test, y_train, y_test = train_test_split(X, y,
+                                                    test_size=0.33, 
+                                                    random_state=0, 
+                                                    stratify=y)
+
+# reshaping the feature matrix to a 2D array with 1 column
+X_train = X_train.reshape(-1,1)    
 X_test = X_test.reshape(-1,1)
 
 # Fitting the logistic regression to the training data
 BrCaLR = LogisticRegression()
 BrCaLR.fit(X_train,y_train)
-
-
-# Printing out the odds ratios
-print('Feature    \tOdds Ratio')
-for i,iFeature in enumerate(featureNames):
-    print('%-12s' % iFeature, end='')
-    # Odds ratio associated with each feature (unit increase)
-    print('\t%8.3f' % np.exp(BrCaLR.coef_[0,i]))
 
 
 # Plotting the logistic regression curve
@@ -54,7 +47,6 @@ plt.show()
 
 # Classification on the testing data
 y_pred = BrCaLR.predict(X_test)
-y_prob = BrCaLR.predict_proba(X_test)
 
 # Confusion matrix
 print(confusion_matrix(y_test,y_pred))
