@@ -38,5 +38,7 @@ plt.pie(y_counts, labels=targetNames, autopct='%1.1f%%',
         'fontsize': 12,
         'family': 'sans-serif',
         })
-plt.title('Diagnosis', fontfamily='sans-serif', fontsize=16)
+plt.title('Diagnosis\n(all samples)', fontfamily='sans-serif', fontsize=16)
+plt.subplots_adjust(top=0.80, bottom=0.025)
+plt.savefig('pie_overall.png', dpi=300)
 plt.show()
