@@ -47,18 +47,34 @@ binLabel = ['<13', '13-15', '15-18.8', '>18.8']
 
 # Pie chart by quartiles
 pie_colors = ['palegreen', 'lightcoral']
-plt.figure(figsize=[10,3])
+#plt.figure(figsize=[10,3])
+fig, ax = plt.subplots(1, 4, figsize=(10, 3))
 for i in range(4):
-     plt.subplot(1,4,i+1)
+     #plt.subplot(1,4,i+1)
      iy_class, iy_counts = np.unique(y[X_quartiles.squeeze()==i], return_counts=True)
-     plt.pie(iy_counts,
+     ax[i].pie(iy_counts, labels=targetNames, labeldistance=None,
              colors=pie_colors, startangle=90,
              textprops={'fontsize': 12,'family': 'sans-serif',})
-     plt.title('Worst radius:\n' +binLabel[i], fontfamily='sans-serif', fontsize=16)
+     ax[i].set_title('Worst radius:\n' +binLabel[i], fontfamily='sans-serif', fontsize=16)
 
-plt.subplots_adjust(top=0.80, bottom=0.025, left=0.025, right=0.975, wspace=0.05)
+# Grab handles and labels from one of the axes
+handles, labels = ax[0].get_legend_handles_labels()
+
+# Place the figure-level legend below the subplots
+fig.legend(
+    handles, 
+    labels, 
+    loc='lower center',          # Anchors the top-center of the legend box...
+    ncol=2,                      # Arrange items horizontally
+    frameon=False,
+    fontsize=16
+)
+
+plt.subplots_adjust(top=0.80, bottom=0.125, left=0.025, right=0.975, wspace=0.05)
 plt.savefig('pie_quartiles.png', dpi=300)
 plt.show()
+
+
    
 
 # Preparing data for bar chart
@@ -90,18 +106,6 @@ y_array = np.array(y_count)
 p_array = y_array / y_array.sum(axis=1, keepdims=True)
 
 
-# plotting the scakced bar chart first
-plt.figure(figsize=[6,4.5])
-plt.subplot(1,1,1)
-# first, bars for malignant
-plt.bar(bin_center, p_array[:,1], width=1.95, color=pie_colors[1])
-# second, bars for benigh
-plt.bar(bin_center, p_array[:,0], bottom=p_array[:,1], width=1.95, color=pie_colors[0])
-plt.xlim(7.0,29)
-plt.ylim(0,1)
-plt.show()
-
-
 # spliting the data into training and testing data sets
 X_train, X_test, y_train, y_test = train_test_split(X, y,
                                                     test_size=0.33, 
@@ -127,11 +131,13 @@ plt.show()
 
 
 # plotting the scakced bar chart first
-fig, ax = plt.subplots(figsize=(6,4.5))
+fig, ax = plt.subplots(figsize=(6,4.75))
 # first, bars for malignant
-ax.bar(bin_center, p_array[:,1], width=1.95, color=pie_colors[1])
+ax.bar(bin_center, p_array[:,1], width=1.95, color=pie_colors[1], 
+       label=targetNames[1])
 # second, bars for benigh
-ax.bar(bin_center, p_array[:,0], bottom=p_array[:,1], width=1.95, color=pie_colors[0])
+ax.bar(bin_center, p_array[:,0], bottom=p_array[:,1], width=1.95, 
+       color=pie_colors[0], label=targetNames[0])
 # overlaying the logistic regression curve
 ax.plot(plotX, plotY,'k-', linewidth=8, alpha=0.6)
 ax.set_xlim(9,25)
@@ -140,7 +146,31 @@ ax.set_ylim(0,1)
 ax.set_ylabel('Probability (malignant)', fontsize=12)
 ax.set_title('Logistic regression curve\nvs observed probabilities', 
              fontfamily='sans-serif', fontsize=16)
-fig.subplots_adjust(top=0.85, bottom=0.15, left=0.15, right=0.95)
+fig.legend(loc=8,
+            ncol=2,                      # Arrange items horizontally
+            frameon=False,
+            fontsize=14
+            )
+fig.subplots_adjust(top=0.85, bottom=0.25, left=0.15, right=0.95)
 plt.savefig('logistic_plot.png', dpi=300)
 plt.show()
 
+
+
+# Logistic regression curves with different intercepts
+demo_plot_x = np.linspace(-6, 6, 100)
+demo_inter = np.array([-2,-1,0,1,2])
+demo_plot_y = []
+for i_inter, x_inter in enumerate(demo_inter):
+      tmpy = 1/(1+np.exp(-(x_inter + demo_plot_x)))
+      demo_plot_y.append(tmpy)
+
+demo_plot_y = np.array(demo_plot_y)
+
+line_colors = ['red', 'darkorange', 'gold', 'yellowgreen', 'forestgreen']
+for i_inter, x_inter in enumerate(demo_inter):
+      plt.plot(demo_plot_x, demo_plot_y[i_inter,:], 
+               color=line_colors[i_inter], linewidth=6, alpha=0.75,
+               label=r'$\beta_0$='+str(x_inter))
+plt.legend()
+plt.show()
