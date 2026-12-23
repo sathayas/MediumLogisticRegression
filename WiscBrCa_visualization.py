@@ -164,13 +164,79 @@ demo_plot_y = []
 for i_inter, x_inter in enumerate(demo_inter):
       tmpy = 1/(1+np.exp(-(x_inter + demo_plot_x)))
       demo_plot_y.append(tmpy)
-
 demo_plot_y = np.array(demo_plot_y)
 
+# plotting different curves
 line_colors = ['red', 'darkorange', 'gold', 'yellowgreen', 'forestgreen']
+plt.figure(figsize=[6,4])
 for i_inter, x_inter in enumerate(demo_inter):
       plt.plot(demo_plot_x, demo_plot_y[i_inter,:], 
                color=line_colors[i_inter], linewidth=6, alpha=0.75,
                label=r'$\beta_0$='+str(x_inter))
-plt.legend()
+plt.xlim(-6,6)
+plt.ylim(0,1)
+plt.xlabel('X', fontsize=14)
+plt.ylabel('Probability', fontsize=14)
+plt.title(r'$\beta_0$ controls the location', fontsize=16)
+plt.legend(loc=4, fontsize=14)
+plt.subplots_adjust(left=0.125,right=0.95,top=0.9,bottom=0.15)
+plt.savefig('logistic_intercept.png', dpi=300)
+plt.show()
+
+
+
+
+# Logistic regression curves with different slopes
+demo_plot_x = np.linspace(-6, 6, 100)
+demo_slope = np.array([0.5, 1.0, 2, 5.0])
+demo_plot_y = []
+for i_slope, x_slope in enumerate(demo_slope):
+      tmpy = 1/(1+np.exp(-(0 + x_slope*demo_plot_x)))
+      demo_plot_y.append(tmpy)
+demo_plot_y = np.array(demo_plot_y)
+
+# plotting different curves
+line_colors = ['red', 'darkorange', 'gold', 'yellowgreen', 'forestgreen']
+plt.figure(figsize=[6,4])
+for i_slope, x_slope in enumerate(demo_slope):
+      plt.plot(demo_plot_x, demo_plot_y[i_slope,:], 
+               color=line_colors[i_slope], linewidth=6, alpha=0.75,
+               label=r'$\beta_1$='+str(x_slope))
+plt.xlim(-6,6)
+plt.ylim(0,1)
+plt.xlabel('X', fontsize=14)
+plt.ylabel('Probability', fontsize=14)
+plt.title(r'$\beta_1$ controls the steepness', fontsize=16)
+plt.legend(loc=4, fontsize=14)
+plt.subplots_adjust(left=0.125,right=0.95,top=0.9,bottom=0.15)
+plt.savefig('logistic_slope.png', dpi=300)
+plt.show()
+
+
+
+
+# Logistic regression curves with different signs of slope
+demo_plot_x = np.linspace(-6, 6, 100)
+demo_slope = np.array([-2.0, 2.0])
+demo_plot_y = []
+for i_slope, x_slope in enumerate(demo_slope):
+      tmpy = 1/(1+np.exp(-(0 + x_slope*demo_plot_x)))
+      demo_plot_y.append(tmpy)
+demo_plot_y = np.array(demo_plot_y)
+
+# plotting different curves
+line_colors = ['red', 'darkorange', 'gold', 'yellowgreen', 'forestgreen']
+plt.figure(figsize=[6,4])
+for i_slope, x_slope in enumerate(demo_slope):
+      plt.plot(demo_plot_x, demo_plot_y[i_slope,:], 
+               color=line_colors[i_slope], linewidth=6, alpha=0.75,
+               label=r'$\beta_1$='+str(x_slope))
+plt.xlim(-6,6)
+plt.ylim(0,1)
+plt.xlabel('X', fontsize=14)
+plt.ylabel('Probability', fontsize=14)
+plt.title(r'The sign of $\beta_1$ controls the direction', fontsize=16)
+plt.legend(loc=5, fontsize=14)
+plt.subplots_adjust(left=0.125,right=0.95,top=0.9,bottom=0.15)
+plt.savefig('logistic_sign.png', dpi=300)
 plt.show()
